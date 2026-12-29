@@ -1,0 +1,120 @@
+$ python3 -B size.py
+Python 3.13.5 NumPy 2.5.3 seed 281227
+10007 1.0 464 116 168 436 0.8348 0.834
+10007 1.25 580 232 166 573 0.6049 0.844
+10007 1.5 697 243 118 677 0.4838 0.890
+10007 2.0 929 371 73 914 0.3208 0.908
+10007 2.5 1161 348 41 1128 0.2575 1.018
+10007 3.0 1393 557 39 1367 0.1949 1.013
+10007 4.0 1858 743 24 1838 0.1370 1.097
+10007 5.0 2322 1161 21 2290 0.1014 1.134
+10007 6.0 2786 1671 20 2784 0.0792 1.164
+10007 8.0 3715 1857 10 3698 0.0545 1.234
+100003 1.0 2154 861 1194 2092 0.8715 0.871
+100003 1.25 2693 807 552 2666 0.6440 0.900
+100003 1.5 3232 969 442 3170 0.5135 0.943
+100003 2.0 4309 1508 274 4287 0.3341 0.945
+100003 2.5 5386 2154 199 5321 0.2451 0.969
+100003 3.0 6463 2585 148 6326 0.1914 0.995
+100003 4.0 8618 3447 89 8530 0.1254 1.003
+100003 5.0 10772 3770 53 10738 0.0936 1.047
+100003 6.0 12927 5170 43 12874 0.0720 1.058
+100003 8.0 17236 8618 35 17101 0.0497 1.124
+1000003 1.0 10000 3500 4703 9640 0.8889 0.889
+1000003 1.25 12500 4375 3051 12255 0.6629 0.926
+1000003 1.5 15000 6000 2407 14985 0.5064 0.930
+1000003 2.0 20000 6000 1041 19918 0.3339 0.945
+1000003 2.5 25000 8750 789 24775 0.2365 0.935
+1000003 3.0 30000 10500 559 29880 0.1859 0.966
+1000003 4.0 40000 14000 315 39889 0.1208 0.967
+1000003 5.0 50000 17500 212 49997 0.0883 0.987
+1000003 6.0 60000 21000 148 59935 0.0674 0.990
+1000003 8.0 80000 32000 102 79985 0.0454 1.027
+ratio * s^(3/2) / n lies between 0.834 and 1.234
+
+$ python3 -B unique.py
+Python 3.13.5 NumPy 2.5.3 seed 281228
+prime lengths 7, 11, 13, 17: rank bound holds in 1433 cases, with equality in 439
+dimension count is below n whenever 6s < n, for all primes from 7 to 61
+n=7, s=1, one random mask: smallest ratio on the grid 0.2657
+grid 8x64, |H|=64: two samples with at most 84 defects, ratio 2.3e-15; Proposition 4 allows 134
+grid 64x64, |H|=256: two samples with at most 348 defects, ratio 2.9e-14; Proposition 4 allows 526
+grid 1024x1024, |H|=8192: two samples with at most 13359 defects, ratio 2.9e-13; Proposition 4 allows 19940
+grid 1024x1024, |H|=4096: two samples with at most 11327 defects, ratio 3.0e-13; Proposition 4 allows 20926
+
+$ python3 -B check.py
+Python 3.13.5 NumPy 2.5.3 seed 281226
+Fig. 1 exact squared moduli, both fields: [[1, 0, 1, 0], [1, 2, 1, 2], [1, 0, 1, 0], [1, 2, 1, 2]]
+Changed sites 5, 5. Distance 4. Phase-aligned distance 4.
+REJECT equality after undoing the common change (ratio 1/sqrt(2)).
+Separate 4x4 mask: R_1 >= 0.35, 120 integer Gram tests. REJECT 1.50.
+Chirp: 162 classes of sqrt(n) equally spaced pixels have disjoint frequencies and can be rotated without any change of the pattern.
+72 pairs pass midpoint, full atom law, weighted moment, projection, disjoint sets and missed mass.
+REJECT unweighted rms bound: actual product 10, proposed bound 1.
+REJECT counting only the last coarse choice. Its two possible row sets include [(0, 1, 2, 3), ()]
+292 finite prefix and weighted count tests pass (not concentration constants).
+
+$ python3 -B windows.py
+REJECT shuffled order 6 independent product 0.125 vs 0 continuous covariance 2.9732
+(11,) tau 0.8 arc event probability 1.11190e-12 max conditional ratio 0.25175
+(5, 5) tau 0.8 arc event probability 2.04437e-29 max conditional ratio 0.22017
+(7, 7) tau 0.8 arc event probability 4.17943e-58 max conditional ratio 0.21064
+walk leg length 8 accepted 6663 of 20000 all invariants pass
+(97,) all scales through half, peak runs 1 T,t,b 16 16 13 ratio,budget,char,window bound (0.4690836, 48, 7, 0.8413447) max mean square of a sum over a translate 8.2548
+(11, 11) all scales through half, peak runs 2 T,t,b 24 22 15 ratio,budget,char,window bound (0.2938935, 51, 75, 0.5975026) max mean square of a sum over a translate 9.4761
+(13, 13) all scales through half, peak runs 2 T,t,b 32 26 19 ratio,budget,char,window bound (0.3090451, 63, 63, 0.7422717) max mean square of a sum over a translate 13.3304
+(128,) all scales through half, peak runs 2 T,t,b 23 16 16 ratio,budget,char,window bound (0.0, 45, 6, 0.0) max mean square of a sum over a translate 0.0
+(4, 5, 7) all scales through half, peak runs 2 T,t,b 30 28 17 ratio,budget,char,window bound (0.4610713, 60, 103, 0.8506204) max mean square of a sum over a translate 13.4926
+
+$ python3 -B oversample.py
+Python 3.13.5 NumPy 2.5.3 seed 281229
+n=10007 oversampling 2: s=929, 921 defects, ratio 0.3603, times s^(3/2)/n 1.019. REJECT without common changes, ratio 1.524
+n=10007 oversampling 2: s=1858, 1848 defects, ratio 0.1387, times s^(3/2)/n 1.110. REJECT without common changes, ratio 1.131
+n=10007 oversampling 2: s=3715, 3562 defects, ratio 0.0612, times s^(3/2)/n 1.384. REJECT without common changes, ratio 1.463
+n=10007 oversampling 3: s=929, 921 defects, ratio 0.3611, times s^(3/2)/n 1.022. REJECT without common changes, ratio 1.203
+n=10007 oversampling 3: s=1858, 1837 defects, ratio 0.1417, times s^(3/2)/n 1.134. REJECT without common changes, ratio 1.503
+n=10007 oversampling 3: s=3715, 3574 defects, ratio 0.0609, times s^(3/2)/n 1.378. REJECT without common changes, ratio 1.261
+n=100003 oversampling 2: s=4309, 4242 defects, ratio 0.3530, times s^(3/2)/n 0.998. REJECT without common changes, ratio 1.310
+n=100003 oversampling 2: s=8618, 8618 defects, ratio 0.1307, times s^(3/2)/n 1.045. REJECT without common changes, ratio 1.462
+n=100003 oversampling 2: s=17236, 17187 defects, ratio 0.0500, times s^(3/2)/n 1.131. REJECT without common changes, ratio 1.240
+
+$ python3 -B magnitude.py
+1. unedited patch, mean over all characters
+(61,) mean square / bound <= 0.421, bound * s / sqrt(n) <= 1.050 (proved: 10)
+(64,) mean square / bound <= 0.492, bound * s / sqrt(n) <= 1.045 (proved: 10)
+(101,) mean square / bound <= 0.516, bound * s / sqrt(n) <= 1.044 (proved: 10)
+(256,) mean square / bound <= 0.500, bound * s / sqrt(n) <= 1.045 (proved: 10)
+(12, 15) mean square / bound <= 0.496, bound * s / sqrt(n) <= 1.729 (proved: 10)
+(16, 16) mean square / bound <= 0.494, bound * s / sqrt(n) <= 1.938 (proved: 10)
+(7, 31) mean square / bound <= 0.501, bound * s / sqrt(n) <= 1.001 (proved: 10)
+2. chirp
+(101,) s = 1: smallest ratio found 0.634, proved 0.110
+(101,) s = 2: smallest ratio found 0.597, proved -0.487
+(400,) s = 1: smallest ratio found 0.662, proved 0.407
+(400,) s = 2: smallest ratio found 0.621, proved 0.107
+(1009,) s = 1: smallest ratio found 0.685, proved 0.518
+(1009,) s = 2: smallest ratio found 0.672, proved 0.329
+(1009,) s = 3: smallest ratio found 0.666, proved 0.140
+(1009,) s = 4: smallest ratio found 0.660, proved -0.048
+(2048,) s = 1: smallest ratio found 0.685, proved 0.575
+(2048,) s = 2: smallest ratio found 0.676, proved 0.442
+(2048,) s = 4: smallest ratio found 0.672, proved 0.177
+(2048,) s = 6: smallest ratio found 0.675, proved -0.088
+(20, 21) s = 1: smallest ratio found 0.660, proved 0.414
+(20, 21) s = 2: smallest ratio found 0.652, proved 0.122
+(32, 32) s = 1: smallest ratio found 0.664, proved 0.520
+(32, 32) s = 2: smallest ratio found 0.664, proved 0.332
+(32, 32) s = 3: smallest ratio found 0.650, proved 0.145
+(32, 32) s = 4: smallest ratio found 0.654, proved -0.043
+(24, 50) s = 1: smallest ratio found 0.686, proved 0.534
+(24, 50) s = 2: smallest ratio found 0.681, proved 0.361
+(24, 50) s = 3: smallest ratio found 0.672, proved 0.187
+(24, 50) s = 4: smallest ratio found 0.665, proved 0.014
+smallest distance to the proved bound 0.110
+3. one random mask, n = 1000003
+s = 1000: magnitudes 0.570, intensities 1.376, square root of the bound 1.000, sqrt(10 sqrt(n)/s) 3.162
+s = 4000: magnitudes 0.290, intensities 1.388, square root of the bound 0.452, sqrt(10 sqrt(n)/s) 1.581
+s = 10000: magnitudes 0.180, intensities 1.361, square root of the bound 0.285, sqrt(10 sqrt(n)/s) 1.000
+s = 40000: magnitudes 0.093, intensities 1.525, square root of the bound 0.142, sqrt(10 sqrt(n)/s) 0.500
+s = 80000: magnitudes 0.063, intensities 1.166, square root of the bound 0.101, sqrt(10 sqrt(n)/s) 0.354
+
